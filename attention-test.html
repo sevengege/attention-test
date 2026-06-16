@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3分钟测出孩子是哪种不专注 | 小学专注力诊断</title>
+  <style>
+    :root {
+      --primary: #5B8DEF;
+      --primary-light: #EBF1FD;
+      --accent: #FF7043;
+      --accent-light: #FFF3EF;
+      --green: #4CAF82;
+      --green-light: #EDFBF4;
+      --yellow: #FFC107;
+      --yellow-light: #FFFAE6;
+      --purple: #9C6FFF;
+      --purple-light: #F5F0FF;
+      --red: #F44B4B;
+      --red-light: #FFF0F0;
+      --bg: #F7F9FC;
+      --card: #FFFFFF;
+      --text: #2D3748;
+      --text-soft: #718096;
+      --radius: 18px;
+      --shadow: 0 4px 24px rgba(91,141,239,0.10);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans GB', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(135deg, #5B8DEF 0%, #A78BFA 100%);
+      padding: 28px 20px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -30px;
+      width: 220px; height: 220px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .header .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 12px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.4;
+      position: relative;
+      z-index: 1;
+    }
+    .header h1 span {
+      background: rgba(255,255,255,0.22);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 24px;
+    }
+    .header .sub {
+      color: rgba(255,255,255,0.88);
+      font-size: 13px;
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+    }
+    .header .timer-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+    }
+
+    /* ===== SCREEN MANAGEMENT ===== */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ===== INTRO SCREEN ===== */
+    .intro-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-top: 20px;
+      box-shadow: var(--shadow);
+    }
+    .intro-card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .intro-item {
+      background: var(--primary-light);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .intro-item .icon { font-size: 22px; line-height: 1; }
+    .intro-item .info .label {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    .intro-item .info .value {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .notice {
+      background: var(--yellow-light);
+      border-left: 4px solid var(--yellow);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-top: 14px;
+    }
+    .notice strong { color: #B45309; }
+
+    .type-preview {
+      margin: 16px 0;
+    }
+    .type-preview h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+    .type-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .type-tag {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* ===== BUTTON ===== */
+    .btn-primary {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #5B8DEF, #7C3AED);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 18px rgba(91,141,239,0.4);
+      transition: transform 0.15s, box-shadow 0.15s;
+      margin-top: 20px;
+    }
+    .btn-primary:active { transform: scale(0.97); box-shadow: 0 2px 10px rgba(91,141,239,0.3); }
+
+    .btn-secondary {
+      display: block;
+      width: 100%;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      border-radius: 50px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-top: 12px;
+    }
+    .btn-secondary:active { background: var(--primary); color: #fff; }
+
+    /* ===== PROGRESS BAR ===== */
+    .progress-wrap {
+      padding: 18px 0 8px;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .progress-info .qnum {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .progress-info .qcount {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    .progress-bar-bg {
+      height: 8px;
+      background: var(--primary-light);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #5B8DEF, #A78BFA);
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    /* ===== QUESTION CARD ===== */
+    .q-section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin: 14px 0 10px;
+    }
+    .q-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .q-card .q-num {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .q-card .q-text {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+    .q-card .q-emoji {
+      font-size: 28px;
+      margin-right: 8px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s;
+      text-align: left;
+    }
+    .option-btn:hover { border-color: var(--primary); background: var(--primary-light); }
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .option-btn .opt-dot {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E0;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s;
+    }
+    .option-btn.selected .opt-dot {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+    .option-btn.selected .opt-dot::after {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .q-nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .q-nav .btn-back {
+      flex: 1;
+      background: var(--bg);
+      border: 2px solid #E2E8F0;
+      border-radius: 50px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-soft);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .q-nav .btn-back:active { background: #E2E8F0; }
+    .q-nav .btn-next {
+      flex: 2;
+      background: linear-gradient(135deg, #5B8DEF, #7C3AED);
+      border: none;
+      border-radius: 50px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.15s;
+      box-shadow: 0 3px 12px rgba(91,141,239,0.35);
+    }
+    .q-nav .btn-next:disabled {
+      background: #CBD5E0;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+    .q-nav .btn-next:not(:disabled):active { transform: scale(0.97); }
+
+    /* ===== LOADING ===== */
+    .loading-screen {
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .loading-brain {
+      font-size: 64px;
+      animation: pulse 1s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .loading-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 20px;
+    }
+    .loading-sub {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-top: 8px;
+    }
+    .loading-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .loading-dots span {
+      width: 10px; height: 10px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: bounce 0.8s ease infinite;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); opacity: 0.4; }
+      50% { transform: translateY(-8px); opacity: 1; }
+    }
+
+    /* ===== RESULT SCREEN ===== */
+    .result-hero {
+      text-align: center;
+      padding: 24px 16px 20px;
+    }
+    .result-type-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 14px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .result-emoji { font-size: 72px; display: block; margin: 10px 0; }
+    .result-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .result-subtitle {
+      font-size: 14px;
+      color: var(--text-soft);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+    .section-card h3 {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Score radar */
+    .score-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .score-label {
+      font-size: 13px;
+      font-weight: 600;
+      width: 80px;
+      flex-shrink: 0;
+    }
+    .score-bar-bg {
+      flex: 1;
+      height: 10px;
+      background: #EDF2F7;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .score-bar-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 1s ease 0.3s;
+    }
+    .score-value {
+      font-size: 13px;
+      font-weight: 700;
+      width: 36px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* Features */
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .feature-item .fi-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+    /* Tips */
+    .tip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tip-item {
+      display: flex;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #E2E8F0;
+    }
+    .tip-num {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .tip-content .tip-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    .tip-content .tip-desc {
+      font-size: 13px;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    /* Secondary types */
+    .other-types {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .other-type-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg);
+    }
+    .other-type-icon { font-size: 28px; }
+    .other-type-info { flex: 1; }
+    .other-type-name { font-size: 14px; font-weight: 700; }
+    .other-type-desc { font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+    .other-type-score {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* Alert box */
+    .alert-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin-top: 14px;
+    }
+    .alert-box .alert-icon { font-size: 20px; flex-shrink: 0; }
+
+    /* Restart btn */
+    .restart-wrap {
+      text-align: center;
+      padding: 20px 0 10px;
+    }
+    .btn-restart {
+      background: transparent;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      border-radius: 50px;
+      padding: 11px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-restart:hover { background: var(--primary); color: #fff; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 400px) {
+      .intro-grid { grid-template-columns: 1fr; }
+      .header h1 { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="badge">✦ 四年级专注力诊断 ✦</div>
+  <h1>3分钟 <span>识别不专注类型</span></h1>
+  <p class="sub">科学测评 · 精准识别 · 个性化建议</p>
+  <div class="timer-badge">⏱ 预计用时 3 分钟 · 共 15 题</div>
+</div>
+
+<div class="container">
+
+  <!-- ===== INTRO SCREEN ===== -->
+  <div class="screen active" id="screen-intro">
+    <div class="intro-card">
+      <h2>🧠 测什么？测出哪 4 种类型？</h2>
+      <div class="type-tags">
+        <span class="type-tag" style="background:#EBF1FD;color:#3B74E0">🐿️ 多动分心型</span>
+        <span class="type-tag" style="background:#F5F0FF;color:#7C3AED">🦥 拖延回避型</span>
+        <span class="type-tag" style="background:#EDFBF4;color:#2A9D6E">😵 情绪干扰型</span>
+        <span class="type-tag" style="background:#FFF3EF;color:#D93B09">🤖 被动应付型</span>
+      </div>
+
+      <div class="intro-grid" style="margin-top:16px">
+        <div class="intro-item">
+          <div class="icon">📋</div>
+          <div class="info">
+            <div class="label">题目数量</div>
+            <div class="value">15 题</div>
+          </div>
+        </div>
+        <div class="intro-item">
+          <div class="icon">⏱</div>
+          <div class="info">
+            <div class="label">所需时间</div>
+            <div class="value">约 3 分钟</div>
+          </div>
+        </div>
+        <div class="intro-item">
+          <div class="icon">👨‍👩‍👧</div>
+          <div class="info">
+            <div class="label">适合对象</div>
+            <div class="value">四年级孩子</div>
+          </div>
+        </div>
+        <div class="intro-item">
+          <div class="icon">🎯</div>
+          <div class="info">
+            <div class="label">测评结果</div>
+            <div class="value">类型+建议</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice">
+        <strong>📌 填写说明：</strong>请家长根据孩子近一个月的<strong>实际表现</strong>如实作答，不必追求"好看"的答案。越真实，结果越有参考价值。
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="startTest()">🚀 开始测评</button>
+    <div style="text-align:center;font-size:12px;color:var(--text-soft);margin-top:12px">数据不上传，结果仅供家庭参考</div>
+  </div>
+
+  <!-- ===== QUIZ SCREEN ===== -->
+  <div class="screen" id="screen-quiz">
+    <div class="progress-wrap">
+      <div class="progress-info">
+        <span class="qnum" id="q-num">第 1 题</span>
+        <span class="qcount" id="q-count">1 / 15</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="section-label-wrap"></div>
+    <div id="q-card-wrap"></div>
+
+    <div class="q-nav">
+      <button class="btn-back" id="btn-back" onclick="prevQuestion()">← 上一题</button>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">下一题 →</button>
+    </div>
+  </div>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div class="screen" id="screen-loading">
+    <div class="loading-screen">
+      <div class="loading-brain">🧠</div>
+      <div class="loading-text">正在分析孩子的专注力模式…</div>
+      <div class="loading-sub">综合 15 道题的答案，生成专属诊断报告</div>
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== RESULT SCREEN ===== -->
+  <div class="screen" id="screen-result">
+    <div id="result-content"></div>
+    <div class="restart-wrap">
+      <button class="btn-restart" onclick="restartTest()">🔄 重新测评</button>
+    </div>
+    <div style="text-align:center;font-size:11px;color:var(--text-soft);padding-bottom:10px">本测评结果仅供家庭参考，不构成专业诊断</div>
+  </div>
+
+</div>
+
+<script>
+// =============================================
+// 数据定义
+// =============================================
+const TYPES = {
+  A: {
+    id: 'A',
+    name: '多动分心型',
+    emoji: '🐿️',
+    color: '#3B74E0',
+    bgColor: '#EBF1FD',
+    desc: '注意力容易被外界刺激"抢走"',
+    fullDesc: '孩子的注意力就像一只活泼的小松鼠，总被周围的声音、动作、新事物吸引走。并非"不想专注"，而是大脑对外部刺激的过滤能力还在发育中。',
+    features: [
+      { icon: '📢', text: '做作业时，旁边稍有动静就立刻抬头看' },
+      { icon: '🪑', text: '坐不住，手脚不停、扭来扭去' },
+      { icon: '💬', text: '老师讲课时频繁和同学说话或传纸条' },
+      { icon: '🔁', text: '一件事还没做完就转向另一件事' },
+    ],
+    tips: [
+      { title: '🎧 物理隔绝干扰', desc: '学习时使用降噪耳机或关门隔音，清空桌面，只留当前任务所需物品。' },
+      { title: '⏱ 番茄钟分段法', desc: '用 15 分钟学习 + 5 分钟休息节奏，让大脑有"合法放松"的预期，减少中途分神。' },
+      { title: '🎯 任务可视化', desc: '把作业内容写在便利贴上贴在桌面，完成一项就撕掉一张，增强成就感和目标感。' },
+      { title: '🏃 课前消耗精力', desc: '做作业前让孩子进行 10 分钟跳绳、跑步等有氧运动，帮大脑"排放"多余能量。' },
+    ],
+    alert: {
+      type: 'tip',
+      text: '💡 小提示：多动分心型的孩子往往创造力强、反应快，帮他找到"需要专注"的兴趣点，专注力会大幅提升。',
+      bg: '#EBF1FD', color: '#1D4ED8'
+    }
+  },
+  B: {
+    id: 'B',
+    name: '拖延回避型',
+    emoji: '🦥',
+    color: '#7C3AED',
+    bgColor: '#F5F0FF',
+    desc: '面对任务时习惯性延迟或逃避',
+    fullDesc: '孩子看起来"磨磨蹭蹭、坐着发呆"，其实内心正在抵制开始。这类孩子通常对失败比较敏感，或任务目标不清晰，导致用拖延来回避"不知道怎么做"的焦虑。',
+    features: [
+      { icon: '⏰', text: '作业拖到最后才开始，反复找借口推迟' },
+      { icon: '😐', text: '面对难题时直接放弃或"假装在做"' },
+      { icon: '🎮', text: '用玩手机、发呆来逃避作业' },
+      { icon: '😔', text: '被催促后很烦躁，但还是不动手' },
+    ],
+    tips: [
+      { title: '🚀 "两分钟启动"法', desc: '告诉孩子"只做两分钟，不想做就停"。启动是最难的一步，一旦开始就自然会继续。' },
+      { title: '🗺 拆解大任务', desc: '把作业分解为5步以内的小步骤，每步都非常具体，如"先抄题目"，完成一步打✓。' },
+      { title: '🌟 无评判式鼓励', desc: '强调过程而非结果，"你今天先开始了，很棒"比"你为什么这么慢"更有效。' },
+      { title: '📅 固定作业时间', desc: '每天同一时间开始作业，让大脑形成"现在该学习了"的条件反射，减少进入状态所需时间。' },
+    ],
+    alert: {
+      type: 'warn',
+      text: '⚠️ 注意：拖延回避的背后往往是"怕做不好"的焦虑，批评和催促会加重回避行为，请多用接纳和陪伴代替指责。',
+      bg: '#F5F0FF', color: '#6D28D9'
+    }
+  },
+  C: {
+    id: 'C',
+    name: '情绪干扰型',
+    emoji: '😵',
+    color: '#2A9D6E',
+    bgColor: '#EDFBF4',
+    desc: '情绪波动直接影响注意力维持',
+    fullDesc: '这类孩子的专注力受情绪状态影响很大——开心时能专注较长时间，一旦遇到挫折、被批评、与同学闹矛盾，就完全无法集中。情绪和认知"抢"大脑资源。',
+    features: [
+      { icon: '😤', text: '被批评后长时间无法继续学习，会发脾气' },
+      { icon: '😢', text: '与同学发生摩擦后当天作业状态很差' },
+      { icon: '😰', text: '遇到难题立刻焦虑，开始哭闹或沉默' },
+      { icon: '📉', text: '考前紧张、焦虑，状态忽高忽低' },
+    ],
+    tips: [
+      { title: '🌬 情绪"降温"仪式', desc: '在开始作业前建立放松仪式：深呼吸5次，或喝一杯温水，帮孩子从情绪状态切换到学习状态。' },
+      { title: '🗣 情绪命名练习', desc: '教孩子说出"我现在很沮丧因为……"，把情绪说出来比压下去更有助于后续专注。' },
+      { title: '❤️ 建立情感联结', desc: '作业前花3分钟聊聊孩子当天的心情，感受到被理解的孩子更容易平静下来投入学习。' },
+      { title: '🏅 减少评价式语言', desc: '避免"你怎么这么慢""连这个都不会"等话语，改用"我们来看看这道题难在哪里"。' },
+    ],
+    alert: {
+      type: 'tip',
+      text: '💚 温馨提示：情绪敏感的孩子往往共情能力强、内心细腻，培养情绪调节能力比"管住自己"更根本。',
+      bg: '#EDFBF4', color: '#065F46'
+    }
+  },
+  D: {
+    id: 'D',
+    name: '被动应付型',
+    emoji: '🤖',
+    color: '#D93B09',
+    bgColor: '#FFF3EF',
+    desc: '表面安静专注，实则心不在焉',
+    fullDesc: '孩子看起来乖乖坐着、认真听课，实际上大脑"掉线"了——在神游、刷存在感或应付了事。这类孩子往往缺乏学习内驱力，或感到课程内容无意义，进入"低功耗模式"。',
+    features: [
+      { icon: '😶', text: '眼神空洞，似乎在听实际上没在听' },
+      { icon: '📝', text: '作业完成但错误多，明显是随便写的' },
+      { icon: '🙅', text: '对学习内容缺乏好奇，"学这个有什么用"' },
+      { icon: '😴', text: '上课打哈欠、发呆，但不捣乱' },
+    ],
+    tips: [
+      { title: '🔍 挖掘内在动机', desc: '和孩子聊聊"你对什么最感兴趣"，找到与学习内容的连接点，让他发现学习的"有用之处"。' },
+      { title: '❓ 提问式学习', desc: '每次作业前问孩子："这部分你有什么不懂的？"变被动接受为主动思考，激活大脑参与感。' },
+      { title: '🏆 小目标+即时奖励', desc: '设置具体小目标（如做完3道题），完成后立刻给予认可，让大脑感受到"努力有反馈"。' },
+      { title: '🤝 参与感设计', desc: '让孩子自己制定当天的学习计划，"我选择先做哪科"，主体感强了，投入度自然提高。' },
+    ],
+    alert: {
+      type: 'warn',
+      text: '⚠️ 注意：被动应付型若长期持续，可能影响学习习惯和思维深度，建议重点关注孩子对学习意义的感知。',
+      bg: '#FFF3EF', color: '#9A3412'
+    }
+  }
+};
+
+// 15道题目，按维度分组
+// 每题有 scores 对象：{A, B, C, D}，4个选项对应不同权重
+const QUESTIONS = [
+  // 第一组：行为表现（4题）
+  {
+    section: '行为表现',
+    sectionIcon: '👀',
+    text: '孩子做作业时，如果旁边有人走动或说话，他/她会：',
+    options: [
+      { text: '立刻抬头查看，注意力很容易被带走', scores: {A:3, B:1, C:0, D:0} },
+      { text: '先拖一会儿再做，干脆等到没动静再开始', scores: {A:0, B:3, C:1, D:0} },
+      { text: '如果心情不好会很烦躁，心情好时影响不大', scores: {A:1, B:0, C:3, D:0} },
+      { text: '表面继续写，但其实没在想题目', scores: {A:0, B:0, C:1, D:3} },
+    ]
+  },
+  {
+    section: '行为表现',
+    sectionIcon: '👀',
+    text: '放学回家后，孩子通常是：',
+    options: [
+      { text: '在家里跑来跑去，坐不住，过了很久才开始作业', scores: {A:3, B:1, C:0, D:0} },
+      { text: '一直在说"等一下""再玩一会儿"，拖很久', scores: {A:0, B:3, C:0, D:1} },
+      { text: '看心情——心情好就做，心情不好就不想动', scores: {A:0, B:1, C:3, D:0} },
+      { text: '坐下来了，但作业质量很差，像是随便写的', scores: {A:0, B:0, C:1, D:3} },
+    ]
+  },
+  {
+    section: '行为表现',
+    sectionIcon: '👀',
+    text: '在学校上课时，孩子最常见的状态是：',
+    options: [
+      { text: '和同桌说话、乱动，老师经常提醒他/她', scores: {A:3, B:0, C:1, D:0} },
+      { text: '在犯困、发呆，但不爱举手回答问题', scores: {A:0, B:2, C:0, D:3} },
+      { text: '听一会儿就开始想其他的事，状态起伏', scores: {A:2, B:0, C:2, D:1} },
+      { text: '遇到不懂的就不再听了，干脆放弃', scores: {A:0, B:2, C:2, D:2} },
+    ]
+  },
+  {
+    section: '行为表现',
+    sectionIcon: '👀',
+    text: '孩子做作业时，通常一次能持续多久不分心？',
+    options: [
+      { text: '5分钟以内，不断起身、翻东西、说话', scores: {A:3, B:1, C:0, D:0} },
+      { text: '说要开始但迟迟不开始，正式开始后还可以', scores: {A:0, B:3, C:1, D:0} },
+      { text: '状态好能坚持20分钟，但情绪不好时1分钟都难', scores: {A:0, B:0, C:3, D:1} },
+      { text: '能坐着，但眼神飘忽，做完错误也很多', scores: {A:1, B:0, C:0, D:3} },
+    ]
+  },
+
+  // 第二组：情绪反应（4题）
+  {
+    section: '情绪反应',
+    sectionIcon: '💭',
+    text: '当孩子遇到一道不会做的难题时，他/她的反应是：',
+    options: [
+      { text: '马上被题目旁边的文具或其他东西分心了', scores: {A:3, B:0, C:0, D:1} },
+      { text: '直接说"我不会"，不肯动笔，等你来教', scores: {A:0, B:3, C:1, D:0} },
+      { text: '开始焦虑、哭泣或发脾气，很难平复', scores: {A:0, B:1, C:3, D:0} },
+      { text: '随便写一个答案，不管对错', scores: {A:1, B:0, C:0, D:3} },
+    ]
+  },
+  {
+    section: '情绪反应',
+    sectionIcon: '💭',
+    text: '被家长催促"快点做作业"时，孩子通常会：',
+    options: [
+      { text: '答应了，但注意力还是跑来跑去', scores: {A:3, B:0, C:1, D:0} },
+      { text: '很烦躁，偏不动，越催越慢', scores: {A:0, B:3, C:1, D:0} },
+      { text: '立刻情绪崩溃，哭或顶嘴', scores: {A:0, B:1, C:3, D:0} },
+      { text: '坐过去了，但脑子没在线', scores: {A:1, B:0, C:0, D:3} },
+    ]
+  },
+  {
+    section: '情绪反应',
+    sectionIcon: '💭',
+    text: '如果在学校发生了不愉快的事（和同学吵架、被老师批评等），回家后孩子：',
+    options: [
+      { text: '很快就忘了，但还是坐不住', scores: {A:3, B:0, C:1, D:0} },
+      { text: '用发呆或玩游戏逃避，不想写作业', scores: {A:0, B:3, C:1, D:0} },
+      { text: '一直在想这件事，根本没心思学习', scores: {A:0, B:0, C:3, D:1} },
+      { text: '作业照写，但质量比平时更差', scores: {A:0, B:1, C:2, D:3} },
+    ]
+  },
+  {
+    section: '情绪反应',
+    sectionIcon: '💭',
+    text: '孩子对待作业的整体态度是：',
+    options: [
+      { text: '不排斥做，但脑子总是跑到别处去', scores: {A:3, B:0, C:0, D:1} },
+      { text: '明显不想做，各种理由拖延', scores: {A:0, B:3, C:1, D:0} },
+      { text: '心情好就做，心情差就烦躁抗拒', scores: {A:0, B:1, C:3, D:0} },
+      { text: '"反正做完就行了"，对内容不感兴趣', scores: {A:0, B:0, C:0, D:3} },
+    ]
+  },
+
+  // 第三组：学习习惯（4题）
+  {
+    section: '学习习惯',
+    sectionIcon: '📚',
+    text: '孩子做作业时，书桌上的物品摆放是：',
+    options: [
+      { text: '乱七八糟，总是被某个东西分心', scores: {A:3, B:1, C:0, D:0} },
+      { text: '有时候整理桌子是为了"推迟"开始作业', scores: {A:0, B:3, C:0, D:0} },
+      { text: '整不整洁不影响，主要看心情状态', scores: {A:1, B:0, C:3, D:0} },
+      { text: '比较整洁，但有没有用不知道', scores: {A:0, B:0, C:0, D:3} },
+    ]
+  },
+  {
+    section: '学习习惯',
+    sectionIcon: '📚',
+    text: '孩子在阅读一段课文或题目时，通常是：',
+    options: [
+      { text: '眼睛扫过去但经常漏字、跳行', scores: {A:3, B:1, C:0, D:0} },
+      { text: '读了半句就不想读了，找借口停下来', scores: {A:0, B:3, C:1, D:0} },
+      { text: '能读，但如果内容让他/她不开心就读不进去', scores: {A:0, B:0, C:3, D:1} },
+      { text: '能读完，但问他/她内容一问三不知', scores: {A:1, B:0, C:0, D:3} },
+    ]
+  },
+  {
+    section: '学习习惯',
+    sectionIcon: '📚',
+    text: '孩子完成作业后检查的情况是：',
+    options: [
+      { text: '检查时注意力又跑了，说检查但其实没看', scores: {A:3, B:0, C:0, D:1} },
+      { text: '直接说"检查了"，根本不检查', scores: {A:0, B:2, C:0, D:2} },
+      { text: '看心情，状态好才会认真检查', scores: {A:1, B:0, C:3, D:0} },
+      { text: '草草翻翻，完成任务式的检查', scores: {A:0, B:1, C:0, D:3} },
+    ]
+  },
+  {
+    section: '学习习惯',
+    sectionIcon: '📚',
+    text: '孩子在做需要长时间思考的题目（如应用题、作文）时：',
+    options: [
+      { text: '脑子里想着题目，手却在玩橡皮擦', scores: {A:3, B:0, C:0, D:1} },
+      { text: '迟迟不动笔，说"我不会"或"等下再做"', scores: {A:0, B:3, C:1, D:0} },
+      { text: '状态好时能努力，但稍受挫折就放弃', scores: {A:0, B:1, C:3, D:0} },
+      { text: '写一个大概的应付，不深入思考', scores: {A:0, B:0, C:0, D:3} },
+    ]
+  },
+
+  // 第四组：综合表现（3题）
+  {
+    section: '综合判断',
+    sectionIcon: '🔍',
+    text: '如果让孩子做一件他/她非常喜欢的事（游戏、画画等），他/她能专注多久？',
+    options: [
+      { text: '也不超过15分钟，很快就去找别的玩了', scores: {A:3, B:0, C:0, D:0} },
+      { text: '能专注，说明不是专注力问题，是不想做', scores: {A:0, B:3, C:0, D:1} },
+      { text: '心情好时能很久，心情差时什么都不想做', scores: {A:0, B:0, C:3, D:0} },
+      { text: '能专注很久，但换成学习就兴趣全无', scores: {A:0, B:1, C:0, D:3} },
+    ]
+  },
+  {
+    section: '综合判断',
+    sectionIcon: '🔍',
+    text: '在你看来，孩子"不专注"最根本的原因是：',
+    options: [
+      { text: '大脑太活跃，什么都想看一眼', scores: {A:3, B:0, C:0, D:0} },
+      { text: '怕做不好，不如不开始', scores: {A:0, B:3, C:0, D:0} },
+      { text: '情绪一来就什么都顾不上了', scores: {A:0, B:0, C:3, D:0} },
+      { text: '觉得学习没意思，不值得用心', scores: {A:0, B:0, C:0, D:3} },
+    ]
+  },
+  {
+    section: '综合判断',
+    sectionIcon: '🔍',
+    text: '哪一句话最像孩子会说的？',
+    options: [
+      { text: '"妈妈你刚才说什么，我没听见"（刚才还在的）', scores: {A:3, B:0, C:0, D:0} },
+      { text: '"我知道，等下就做……再等等"', scores: {A:0, B:3, C:0, D:0} },
+      { text: '"你别管我！"（被催后情绪爆发）', scores: {A:0, B:0, C:3, D:0} },
+      { text: '"做完了。"（但字迹潦草、错误多）', scores: {A:0, B:0, C:0, D:3} },
+    ]
+  },
+];
+
+// =============================================
+// 状态
+// =============================================
+let currentQ = 0;
+let answers = new Array(QUESTIONS.length).fill(null);
+let lastSection = '';
+
+// =============================================
+// 工具函数
+// =============================================
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTest() {
+  currentQ = 0;
+  answers = new Array(QUESTIONS.length).fill(null);
+  lastSection = '';
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function restartTest() {
+  showScreen('intro');
+}
+
+function renderQuestion() {
+  const q = QUESTIONS[currentQ];
+  const total = QUESTIONS.length;
+
+  // 进度
+  document.getElementById('q-num').textContent = `第 ${currentQ + 1} 题`;
+  document.getElementById('q-count').textContent = `${currentQ + 1} / ${total}`;
+  const pct = (currentQ / total) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  // 分组标签
+  const sectionWrap = document.getElementById('section-label-wrap');
+  if (q.section !== lastSection) {
+    sectionWrap.innerHTML = `<div class="q-section-label">${q.sectionIcon} ${q.section}</div>`;
+    lastSection = q.section;
+  } else {
+    sectionWrap.innerHTML = '';
+  }
+
+  // 题目卡片
+  const wrap = document.getElementById('q-card-wrap');
+  const selected = answers[currentQ];
+  wrap.innerHTML = `
+    <div class="q-card">
+      <div class="q-num">第 ${currentQ + 1} 题 / 共 ${total} 题</div>
+      <div class="q-text">${q.text}</div>
+      <div class="options">
+        ${q.options.map((opt, i) => `
+          <button class="option-btn ${selected === i ? 'selected' : ''}" onclick="selectOption(${i})">
+            <div class="opt-dot"></div>
+            <span>${opt.text}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+
+  // 按钮状态
+  document.getElementById('btn-back').style.visibility = currentQ === 0 ? 'hidden' : 'visible';
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.disabled = selected === null;
+  nextBtn.textContent = currentQ === total - 1 ? '查看结果 🎯' : '下一题 →';
+}
+
+function selectOption(idx) {
+  answers[currentQ] = idx;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (answers[currentQ] === null) return;
+  if (currentQ < QUESTIONS.length - 1) {
+    currentQ++;
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    // 最后一题
+    showScreen('loading');
+    setTimeout(() => {
+      generateResult();
+      showScreen('result');
+    }, 2200);
+  }
+}
+
+function prevQuestion() {
+  if (currentQ > 0) {
+    currentQ--;
+    // 回退时更新section
+    lastSection = currentQ > 0 ? QUESTIONS[currentQ - 1].section : '';
+    renderQuestion();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// =============================================
+// 计算结果
+// =============================================
+function generateResult() {
+  // 统计各类型得分
+  const scores = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach((ans, qi) => {
+    if (ans === null) return;
+    const opt = QUESTIONS[qi].options[ans];
+    Object.keys(opt.scores).forEach(k => {
+      scores[k] += opt.scores[k];
+    });
+  });
+
+  // 找主类型（最高分）
+  const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+  const mainType = sorted[0][0];
+  const total = Object.values(scores).reduce((a, b) => a + b, 0) || 1;
+
+  // 百分比
+  const pcts = {};
+  sorted.forEach(([k, v]) => { pcts[k] = Math.round((v / total) * 100); });
+
+  // 主类型信息
+  const t = TYPES[mainType];
+
+  // 判断强度
+  const mainPct = pcts[mainType];
+  let intensity = '';
+  if (mainPct >= 55) intensity = '明显';
+  else if (mainPct >= 40) intensity = '较明显';
+  else intensity = '偏向';
+
+  // 渲染
+  const html = `
+    <!-- 主类型展示 -->
+    <div class="result-hero" style="background:${t.bgColor};border-radius:0 0 24px 24px;margin:0 -16px">
+      <div class="result-type-badge" style="background:${t.color};color:#fff">主要类型</div>
+      <span class="result-emoji">${t.emoji}</span>
+      <div class="result-title" style="color:${t.color}">${intensity}的${t.name}</div>
+      <div class="result-subtitle" style="padding:0 16px">${t.desc}</div>
+    </div>
+
+    <!-- 各维度得分 -->
+    <div class="section-card">
+      <h3>📊 四种类型倾向分析</h3>
+      <div class="score-bars">
+        ${sorted.map(([k, v]) => {
+          const type = TYPES[k];
+          const pct = pcts[k];
+          return `
+          <div class="score-row">
+            <div class="score-label" style="color:${type.color}">${type.emoji} ${type.name.replace('型','')}</div>
+            <div class="score-bar-bg">
+              <div class="score-bar-fill" style="width:${pct}%;background:${type.color}"></div>
+            </div>
+            <div class="score-value" style="color:${type.color}">${pct}%</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div style="font-size:12px;color:var(--text-soft);margin-top:12px">* 多个类型得分接近时，表明孩子存在混合型不专注表现</div>
+    </div>
+
+    <!-- 主类型详解 -->
+    <div class="section-card" style="border-top:4px solid ${t.color}">
+      <h3 style="color:${t.color}">${t.emoji} 什么是${t.name}？</h3>
+      <p style="font-size:14px;line-height:1.7;color:var(--text)">${t.fullDesc}</p>
+      
+      <div style="margin-top:14px">
+        <div style="font-size:13px;font-weight:700;color:var(--text-soft);margin-bottom:8px">常见表现：</div>
+        <div class="feature-list">
+          ${t.features.map(f => `
+          <div class="feature-item" style="background:${t.bgColor}">
+            <span class="fi-icon">${f.icon}</span>
+            <span>${f.text}</span>
+          </div>`).join('')}
+        </div>
+      </div>
+    </div>
+
+    <!-- 改善建议 -->
+    <div class="section-card">
+      <h3>🛠 针对性改善建议</h3>
+      <div class="tip-list">
+        ${t.tips.map((tip, i) => `
+        <div class="tip-item">
+          <div class="tip-num" style="background:${t.color}">${i+1}</div>
+          <div class="tip-content">
+            <div class="tip-title">${tip.title}</div>
+            <div class="tip-desc">${tip.desc}</div>
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <!-- 提示/警告 -->
+    <div class="alert-box" style="background:${t.alert.bg};color:${t.alert.color}">
+      <span class="alert-icon">${t.alert.type === 'warn' ? '⚠️' : '💡'}</span>
+      <span>${t.alert.text}</span>
+    </div>
+
+    <!-- 次要类型 -->
+    ${sorted[1][1] > 0 && pcts[sorted[1][0]] >= 20 ? `
+    <div class="section-card">
+      <h3>🔀 还需关注的次要倾向</h3>
+      <div class="other-types">
+        ${sorted.slice(1).filter(([k,v]) => pcts[k] >= 20).map(([k, v]) => {
+          const type = TYPES[k];
+          return `
+          <div class="other-type-item">
+            <div class="other-type-icon">${type.emoji}</div>
+            <div class="other-type-info">
+              <div class="other-type-name" style="color:${type.color}">${type.name}</div>
+              <div class="other-type-desc">${type.desc}</div>
+            </div>
+            <div class="other-type-score" style="color:${type.color}">${pcts[k]}%</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+    ` : ''}
+
+    <!-- 总结提示 -->
+    <div class="section-card" style="background:linear-gradient(135deg,#F7F9FC,#EBF1FD)">
+      <h3>📌 给家长的一句话</h3>
+      <p style="font-size:14px;line-height:1.75;color:var(--text)">
+        孩子的"不专注"不是懒惰，也不是故意的。每一种不专注类型背后都有其根源——了解根源，才能找到真正有效的方法。<strong>比催促更有效的，是理解；比批评更有力量的，是陪伴。</strong>
+      </p>
+    </div>
+  `;
+
+  document.getElementById('result-content').innerHTML = html;
+
+  // 动画触发
+  setTimeout(() => {
+    document.querySelectorAll('.score-bar-fill').forEach(el => {
+      const w = el.style.width;
+      el.style.width = '0';
+      setTimeout(() => { el.style.width = w; }, 100);
+    });
+  }, 200);
+}
+</script>
+</body>
+</html>
